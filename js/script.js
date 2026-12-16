@@ -176,7 +176,7 @@ document.addEventListener('DOMContentLoaded', async function () {
                 author,
                 text,
                 visibility: false
-            });
+            }).select('');
 
             if (error) {
                 showAlert('reviewAlert', 'Ошибка при отправке отзыва. Попробуйте позже.', 'error');
