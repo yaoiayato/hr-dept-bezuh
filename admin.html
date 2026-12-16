@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Админ-панель — Отдел кадров</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles_admin.css">
+</head>
+<body>
+
+<header class="header">
+    <div class="header__inner">
+        <a href="#" class="logo">
+            <img src="img/logo.png" alt="Логотип" class="logo__img">
+            <span>Отдел кадров</span>
+        </a>
+        <div class="admin-nav">
+            <a href="#" class="btn btn--outline" id="logoutBtn">Выйти</a>
+        </div>
+    </div>
+</header>
+
+<div class="admin-tabs">
+    <button class="admin-tab active" data-tab="requests">Заявки</button>
+    <button class="admin-tab" data-tab="reviews">Отзывы</button>
+</div>
+
+<main class="admin-main">
+    <div id="adminAlert"></div>
+
+    <!-- REQUESTS -->
+    <section class="admin-section active" id="tab-requests">
+        <div class="admin-toolbar">
+            <form class="search-form" id="searchForm">
+                <input type="text" name="q" placeholder="Поиск..." id="searchInput">
+                <label><input type="radio" name="field" value="fio" checked> ФИО</label>
+                <label><input type="radio" name="field" value="phone"> Телефон</label>
+                <label><input type="radio" name="field" value="email"> Почта</label>
+                <button type="submit" class="btn btn--primary">Найти</button>
+                <button type="button" class="btn btn--outline" id="resetSearchBtn">Сброс</button>
+            </form>
+            <button class="btn btn--bright" id="addRequestBtn">Добавить заявку</button>
+        </div>
+
+        <div class="requests" id="requests"></div>
+    </section>
+
+    <!-- REVIEWS -->
+    <section class="admin-section" id="tab-reviews">
+        <div class="admin-toolbar">
+            <div class="admin-toolbar__spacer"></div>
+            <button class="btn btn--bright" id="addReviewBtn">Добавить отзыв</button>
+        </div>
+
+        <div class="reviews" id="reviews"></div>
+    </section>
+</main>
+
+<!-- ADD REQUEST MODAL -->
+<div class="modal" id="addModal">
+    <div class="modal__content">
+        <button class="modal__close" id="addModalClose">&times;</button>
+        <h3>Добавить заявку</h3>
+        <div id="addModalAlert"></div>
+        <form class="form" id="addForm">
+            <input type="text" name="fio" placeholder="ФИО" required>
+            <input type="tel" name="phone" placeholder="Телефон" required>
+            <input type="email" name="email" placeholder="Почта" required>
+            <textarea name="message" placeholder="Обращение" rows="4" required></textarea>
+            <button type="submit" class="btn btn--primary">Добавить</button>
+        </form>
+    </div>
+</div>
+
+<!-- ADD REVIEW MODAL -->
+<div class="modal" id="addReviewModal">
+    <div class="modal__content">
+        <button class="modal__close" id="addReviewModalClose">&times;</button>
+        <h3>Добавить отзыв</h3>
+        <div id="addReviewModalAlert"></div>
+        <form class="form" id="addReviewForm">
+            <input type="text" name="author" placeholder="Автор" required>
+            <textarea name="text" placeholder="Текст отзыва" rows="4" required></textarea>
+            <label class="form-checkbox"><input type="checkbox" name="visibility" checked> Видимый отзыв</label>
+            <button type="submit" class="btn btn--primary">Добавить</button>
+        </form>
+    </div>
+</div>
+
+<!-- DELETE REQUEST MODAL -->
+<div class="modal" id="deleteModal">
+    <div class="modal__content">
+        <button class="modal__close" id="deleteModalClose">&times;</button>
+        <h3>Подтверждение удаления</h3>
+        <p>Вы уверены, что хотите удалить заявку? Введите пароль администратора для подтверждения.</p>
+        <div id="deleteModalAlert"></div>
+        <form class="form" id="deleteForm">
+            <input type="hidden" name="id" id="deleteId">
+            <input type="password" name="password" placeholder="Пароль администратора" required>
+            <button type="submit" class="btn btn--danger">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<!-- DELETE REVIEW MODAL -->
+<div class="modal" id="deleteReviewModal">
+    <div class="modal__content">
+        <button class="modal__close" id="deleteReviewModalClose">&times;</button>
+        <h3>Подтверждение удаления</h3>
+        <p>Вы уверены, что хотите удалить отзыв? Введите пароль администратора для подтверждения.</p>
+        <div id="deleteReviewModalAlert"></div>
+        <form class="form" id="deleteReviewForm">
+            <input type="hidden" name="id" id="deleteReviewId">
+            <input type="password" name="password" placeholder="Пароль администратора" required>
+            <button type="submit" class="btn btn--danger">Удалить</button>
+        </form>
+    </div>
+</div>
+
+<footer class="footer">
+    <div class="footer__inner">
+        <div class="footer__contacts">
+            <p>+7 (911) 452-32-57</p>
+            <p>г. Калининград, площадь Калинина, 21</p>
+        </div>
+        <div class="footer__copy">
+            <p>&copy; <span id="year"></span> Отдел кадров. Все права защищены.</p>
+            <a href="#">Руководство пользователя</a>
+        </div>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/supabaseClient.js"></script>
+<script src="js/authGuard.js"></script>
+<script src="js/script_admin.js"></script>
+</body>
+</html>
