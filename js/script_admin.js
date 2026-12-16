@@ -5,14 +5,6 @@ document.addEventListener('DOMContentLoaded', async function () {
     const session = await window.adminReady;
     if (!session) return;
 
-    const { data: { session: currentSession } } = await sb.auth.getSession();
-    if (currentSession) {
-        await sb.auth.setSession({
-            access_token: currentSession.access_token,
-            refresh_token: currentSession.refresh_token
-        });
-    }
-
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
@@ -60,7 +52,7 @@ document.addEventListener('DOMContentLoaded', async function () {
     function closeModal(el) { if (el) { el.classList.remove('active'); document.body.style.overflow = ''; } }
 
     // ===== State =====
-    let currentSearch = { q: '', field: 'fio' };
+    let currentSearch = { q: '', field: 'fio', status: 'all' };
 
     // ===== Load requests =====
     async function loadRequests() {
@@ -70,6 +62,9 @@ document.addEventListener('DOMContentLoaded', async function () {
         if (currentSearch.q) {
             // Используем ilike для частичного совпадения без учёта регистра
             query = query.ilike(currentSearch.field, `%${currentSearch.q}%`);
+        }
+        if (currentSearch.status !== 'all') {
+            query = query.eq('processed', currentSearch.status === 'true');
         }
 
         const { data, error } = await query;
@@ -252,13 +247,26 @@ document.addEventListener('DOMContentLoaded', async function () {
         e.preventDefault();
         const q = document.getElementById('searchInput').value.trim();
         const field = document.querySelector('input[name="field"]:checked').value;
-        currentSearch = { q, field };
+        currentSearch = { ...currentSearch, q, field };
         loadRequests();
     });
     document.getElementById('resetSearchBtn').addEventListener('click', () => {
         document.getElementById('searchInput').value = '';
-        currentSearch = { q: '', field: 'fio' };
+        currentSearch = { q: '', field: 'fio', status: 'all' };
+        document.querySelectorAll('.status-filter__btn').forEach(b => {
+            b.classList.toggle('active', b.dataset.status === 'all');
+        });
         loadRequests();
+    });
+
+    // ===== Status filter =====
+    document.querySelectorAll('.status-filter__btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+            document.querySelectorAll('.status-filter__btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            currentSearch.status = btn.dataset.status;
+            loadRequests();
+        });
     });
 
     // ===== Password verification for delete =====
@@ -320,7 +328,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
-        const { error } = await sb.from('reviews').insert({ author, text, visibility }).select('');
+        const { error } = await sb.from('reviews').insert({ author, text, visibility });
         if (error) {
             showAlert('addReviewModalAlert', 'Ошибка добавления: ' + error.message);
             return;
