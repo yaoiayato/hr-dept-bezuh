@@ -312,7 +312,7 @@ document.addEventListener('DOMContentLoaded', async function () {
             return;
         }
 
-        const { error } = await sb.from('reviews').insert({ author, text, visibility });
+        const { error } = await sb.from('reviews').insert({ author, text, visibility }).select('');
         if (error) {
             showAlert('addReviewModalAlert', 'Ошибка добавления: ' + error.message);
             return;
