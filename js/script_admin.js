@@ -5,6 +5,14 @@ document.addEventListener('DOMContentLoaded', async function () {
     const session = await window.adminReady;
     if (!session) return;
 
+    const { data: { session: currentSession } } = await sb.auth.getSession();
+    if (currentSession) {
+        await sb.auth.setSession({
+            access_token: currentSession.access_token,
+            refresh_token: currentSession.refresh_token
+        });
+    }
+
     const yearEl = document.getElementById('year');
     if (yearEl) yearEl.textContent = new Date().getFullYear();
 
